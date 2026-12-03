@@ -18,11 +18,12 @@
 | Commit | `d568cf8` | fix: new too-long message (Refs #1) |
 | Commit | `89544c2` | test: TC-51–TC-58 (Refs #2) |
 | Commit | `c2f5a64` | fix: 24-hour hint after AI review finding T1 |
-| Commit | `80183e5` | docs and evidence |
+| Commit | `80183e5`, `5367099` | docs, evidence and this report |
+| Commit | `c06ff70` | review response: `tooLongReason` made private, TC-60 midnight edge |
 | Pull request | [#3](https://github.com/suhpaek/smart-campus-room-checker/pull/3) | "Closes #1, closes #2"; problem, files, tests, risks, before/after screenshots |
 | AI review | [PR comment](https://github.com/suhpaek/smart-campus-room-checker/pull/3#issuecomment-7376146408), `ai-review-log.md` | 3 roles, file:line, severity, confirmed/unverified/unsupported |
-| Human review | teammate on PR #3 | **pending**: see "Merge gate" |
-| Test result | `evidence/01…04-*.txt` | baseline 50/50 → new tests vs old code 3 failed → final 59/59 |
+| Human review | reviewer `llifwx` on PR #3 | 2 comments: [exported helper trusts arguments](https://github.com/suhpaek/smart-campus-room-checker/pull/3#issuecomment-7376318449) → fixed in `c06ff70`; [Explain text inconsistent](https://github.com/suhpaek/smart-campus-room-checker/pull/3#issuecomment-7376319290) → follow-up [#4](https://github.com/suhpaek/smart-campus-room-checker/issues/4). Formal Approve: **pending** |
+| Test result | `evidence/01…04-*.txt` | baseline 50/50 → new tests vs old code 3 failed → 59/59 → after review 60/60 |
 
 ## Test table (expected vs observed)
 
@@ -37,8 +38,9 @@
 | TC-57 | rejected 121-minute check | room and bookings deep-equal before/after | PASS |
 | TC-58 (UI) | Engineering 101, 17:00–19:01 | banner shows new message; `ROOMS` unchanged | PASS |
 | TC-59 | suggested end "19:00" | parses back to 1140 minutes | PASS |
+| TC-60 | 22:00–24:00 / 21:59–24:00 | available / hint "23:59" (never after midnight) | PASS |
 | Overlap, blocked, adjacent (TC-07–TC-14, TC-20, TC-39) | existing fixtures | unchanged decisions | PASS |
-| Full suite | `npx vitest run` | baseline 50 passed → final 59 passed | 59 passed, 0 failed |
+| Full suite | `npx vitest run` | baseline 50 passed → final 60 passed | 60 passed, 0 failed |
 | Type-check | `npx tsc -b` | no errors | no errors |
 | Regression proof | new tests against old `availability.ts` | must fail | 3 failed (TC-06, TC-53, TC-58), as intended |
 
@@ -50,14 +52,14 @@ Manual check in the browser (dev server, Engineering 101, 17:00–19:01): before
 |---|---|
 | Issue is clear and linked to the PR | ✅ #1, #2 linked ("Closes") |
 | Diff is focused; no secrets or unrelated changes | ✅ 3 source/test files + docs; secret grep clean |
-| Required tests pass and evidence is visible | ✅ 59/59, logs committed |
-| Reviewer questions are answered | ⏳ waiting for teammate review |
+| Required tests pass and evidence is visible | ✅ 60/60, logs committed |
+| Reviewer questions are answered | ✅ both comments answered (fix `c06ff70`, follow-up #4) |
 | Human reviewer approves before merge | ⏳ **not yet**: self-approval is not allowed |
 
-**Decision right now: NO MERGE.** PR #3 stays open until a teammate reviews it (at least two substantive comments), the author answers, and the teammate approves. Next steps: request review → address comments → re-run `npm test` → merge → confirm #1 and #2 are closed → record the final `main` commit ID.
+**Decision right now: NO MERGE.** PR #3 stays open until reviewer `llifwx` submits a formal Approve on the updated branch. Next steps: Approve → re-run `npm test` → merge → confirm #1 and #2 are closed → record the final `main` commit ID.
 
 ## Reflection
 
 Splitting the work into an issue, a branch and a PR kept the change small and easy to check. The diff touches one message and its tests; booking logic and data stayed the same, and the tests prove it (TC-57, TC-58). Writing acceptance criteria in the issue first made the tests easy to derive (0 / 120 / 121 minutes, rule order, non-mutation).
 
-The review step caught a real usability bug that the author missed: the hint said "7:00 PM" but the form only accepts "19:00" (T1). The same review also produced claims that were not true (a performance cost, a past-midnight hint). Checking each claim against the code before acting kept those out of the codebase. AI review is useful as a second pair of eyes, but only with verification and a human approval before merge.
+The human review found two more points: an exported helper that trusted its inputs (fixed and pinned by TC-60), and a remaining inconsistency that we moved to a follow-up issue (#4) instead of growing this PR. The AI review step caught a real usability bug that the author missed: the hint said "7:00 PM" but the form only accepts "19:00" (T1). The same review also produced claims that were not true (a performance cost, a past-midnight hint). Checking each claim against the code before acting kept those out of the codebase. AI review is useful as a second pair of eyes, but only with verification and a human approval before merge.
