@@ -1,12 +1,14 @@
 # Practice #13: Team workflow and collaboration (Smart Campus)
 
 - **Author:** Zhenissova Aruzhan, 24B031782
+- **Class time:** Thursday, 14:00–17:00
 - **AI tool:** Claude Code (desktop app), model Claude Opus 5.5 (`claude-opus-5-5`)
 - **Repository:** https://github.com/suhpaek/smart-campus-room-checker (public)
 - **Live demo (Bolt publish):** https://smart-campus-room-av-en75.bolt.host
 - **Baseline commit:** `c5407f2` (tag `p13-baseline`) on `main`
 - **Feature branch:** `fix/duration-feedback`
-- **Pull request:** https://github.com/suhpaek/smart-campus-room-checker/pull/3
+- **Pull request:** https://github.com/suhpaek/smart-campus-room-checker/pull/3 (merged)
+- **Final commit on `main`:** `6a490e2` (merge of PR #3, approved head `2a4a1d7`)
 
 ## Evidence matrix
 
@@ -22,7 +24,7 @@
 | Commit | `c06ff70` | review response: `tooLongReason` made private, TC-60 midnight edge |
 | Pull request | [#3](https://github.com/suhpaek/smart-campus-room-checker/pull/3) | "Closes #1, closes #2"; problem, files, tests, risks, before/after screenshots |
 | AI review | [PR comment](https://github.com/suhpaek/smart-campus-room-checker/pull/3#issuecomment-7376146408), `ai-review-log.md` | 3 roles, file:line, severity, confirmed/unverified/unsupported |
-| Human review | reviewer `llifwx` on PR #3 | 2 comments: [exported helper trusts arguments](https://github.com/suhpaek/smart-campus-room-checker/pull/3#issuecomment-7376318449) → fixed in `c06ff70`; [Explain text inconsistent](https://github.com/suhpaek/smart-campus-room-checker/pull/3#issuecomment-7376319290) → follow-up [#4](https://github.com/suhpaek/smart-campus-room-checker/issues/4). Formal Approve: **pending** |
+| Human review | reviewer `llifwx` on PR #3 | 2 comments: [exported helper trusts arguments](https://github.com/suhpaek/smart-campus-room-checker/pull/3#issuecomment-7376318449) → fixed in `c06ff70`; [Explain text inconsistent](https://github.com/suhpaek/smart-campus-room-checker/pull/3#issuecomment-7376319290) → follow-up [#4](https://github.com/suhpaek/smart-campus-room-checker/issues/4). Formal **Approve** by `llifwx` on `2a4a1d7` |
 | Test result | `evidence/01…04-*.txt` | baseline 50/50 → new tests vs old code 3 failed → 59/59 → after review 60/60 |
 
 ## Test table (expected vs observed)
@@ -54,9 +56,57 @@ Manual check in the browser (dev server, Engineering 101, 17:00–19:01): before
 | Diff is focused; no secrets or unrelated changes | ✅ 3 source/test files + docs; secret grep clean |
 | Required tests pass and evidence is visible | ✅ 60/60, logs committed |
 | Reviewer questions are answered | ✅ both comments answered (fix `c06ff70`, follow-up #4) |
-| Human reviewer approves before merge | ⏳ **not yet**: self-approval is not allowed |
+| Human reviewer approves before merge | ✅ `llifwx` approved `2a4a1d7`; merged pinned to that head |
 
-**Decision right now: NO MERGE.** PR #3 stays open until reviewer `llifwx` submits a formal Approve on the updated branch. Next steps: Approve → re-run `npm test` → merge → confirm #1 and #2 are closed → record the final `main` commit ID.
+**Decision: MERGE.** Every gate was satisfied before the merge:
+1. `llifwx` approved commit `2a4a1d7`.
+2. The tests were re-run on that exact commit (60/60, `tsc -b` clean).
+3. PR #3 was merged with a merge commit, pinned to the approved head.
+4. Merge commit on `main`: **`6a490e2`** (2026-12-03). Issues #1 and #2 were closed automatically by "Closes #1, closes #2".
+5. On `main` after the merge: 60/60 tests (`evidence/06-main-after-merge-tests.txt`). Final history is in `evidence/06-final-history.txt`.
+6. Still open: follow-up #4 (Explain text), on purpose.
+
+## Screenshots
+
+### Before the fix: 121-minute request
+
+![Before the fix: 121-minute request](evidence/before-121-min.jpg)
+
+### After the fix (final, 24-hour hint)
+
+![After the fix (final, 24-hour hint)](evidence/after-121-min.jpg)
+
+### Issue tracking: issues list (#1, #2 closed; #4 follow-up open)
+
+![Issue tracking: issues list (#1, #2 closed; #4 follow-up open)](evidence/gh-01-issues-list.jpg)
+
+### Issue #1: problem, steps, expected behavior, acceptance criteria
+
+![Issue #1: problem, steps, expected behavior, acceptance criteria](evidence/gh-02-issue-1.jpg)
+
+### PR #3: description, linked issues, reviewer llifwx
+
+![PR #3: description, linked issues, reviewer llifwx](evidence/gh-03-pr-3-description.jpg)
+
+### PR #3: AI-agent review log comment
+
+![PR #3: AI-agent review log comment](evidence/gh-04-pr-3-ai-review.jpg)
+
+### PR #3: human reviewer comments (llifwx)
+
+![PR #3: human reviewer comments (llifwx)](evidence/gh-05-pr-3-reviewer-comments.jpg)
+
+### PR #3: author responses (fix c06ff70, follow-up #4)
+
+![PR #3: author responses (fix c06ff70, follow-up #4)](evidence/gh-06-pr-3-author-responses.jpg)
+
+### PR #3: Approve by llifwx, merged as 6a490e2
+
+![PR #3: Approve by llifwx, merged as 6a490e2](evidence/gh-07-pr-3-approved-merged.jpg)
+
+### Final commit history on main
+
+![Final commit history on main](evidence/gh-08-commit-history-main.jpg)
 
 ## Reflection
 

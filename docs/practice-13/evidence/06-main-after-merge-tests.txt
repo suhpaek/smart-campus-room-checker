@@ -1,0 +1,15 @@
+(node:78322) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v3.2.7 <repo>
+
+ ✓ src/lib/availability.test.ts (31 tests) 11ms
+ ✓ src/lib/filters.test.ts (12 tests) 9ms
+ ✓ src/lib/explainAvailability.test.ts (10 tests) 840ms
+ ✓ src/App.test.tsx (7 tests) 1028ms
+
+ Test Files  4 passed (4)
+      Tests  60 passed (60)
+   Start at  16:14:03
+   Duration  2.25s (transform 225ms, setup 0ms, collect 605ms, tests 1.89s, environment 797ms, prepare 272ms)
+
