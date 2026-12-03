@@ -66,6 +66,48 @@ Manual check in the browser (dev server, Engineering 101, 17:00–19:01): before
 5. On `main` after the merge: 60/60 tests (`evidence/06-main-after-merge-tests.txt`). Final history is in `evidence/06-final-history.txt`.
 6. Still open: follow-up #4 (Explain text), on purpose.
 
+## Screenshots
+
+### Before the fix: 121-minute request
+
+![Before the fix: 121-minute request](evidence/before-121-min.jpg)
+
+### After the fix (final, 24-hour hint)
+
+![After the fix (final, 24-hour hint)](evidence/after-121-min.jpg)
+
+### Issue tracking: issues list (#1, #2 closed; #4 follow-up open)
+
+![Issue tracking: issues list (#1, #2 closed; #4 follow-up open)](evidence/gh-01-issues-list.jpg)
+
+### Issue #1: problem, steps, expected behavior, acceptance criteria
+
+![Issue #1: problem, steps, expected behavior, acceptance criteria](evidence/gh-02-issue-1.jpg)
+
+### PR #3: description, linked issues, reviewer llifwx
+
+![PR #3: description, linked issues, reviewer llifwx](evidence/gh-03-pr-3-description.jpg)
+
+### PR #3: AI-agent review log comment
+
+![PR #3: AI-agent review log comment](evidence/gh-04-pr-3-ai-review.jpg)
+
+### PR #3: human reviewer comments (llifwx)
+
+![PR #3: human reviewer comments (llifwx)](evidence/gh-05-pr-3-reviewer-comments.jpg)
+
+### PR #3: author responses (fix c06ff70, follow-up #4)
+
+![PR #3: author responses (fix c06ff70, follow-up #4)](evidence/gh-06-pr-3-author-responses.jpg)
+
+### PR #3: Approve by llifwx, merged as 6a490e2
+
+![PR #3: Approve by llifwx, merged as 6a490e2](evidence/gh-07-pr-3-approved-merged.jpg)
+
+### Final commit history on main
+
+![Final commit history on main](evidence/gh-08-commit-history-main.jpg)
+
 ## Reflection
 
 Splitting the work into an issue, a branch and a PR kept the change small and easy to check. The diff touches one message and its tests; booking logic and data stayed the same, and the tests prove it (TC-57, TC-58). Writing acceptance criteria in the issue first made the tests easy to derive (0 / 120 / 121 minutes, rule order, non-mutation).
