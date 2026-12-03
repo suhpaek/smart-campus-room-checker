@@ -157,6 +157,13 @@ describe("Issue #2 – 121-minute regression (Practice #13)", () => {
     expect(isAvailable(makeRoom(), 660, 780, NOW)).toBe(true) // touches both lectures
     expect(isAvailable(makeRoom(), 659, 779, NOW)).toBe(false) // overlaps Lecture A by 1 minute
   })
+  it("TC-60 the latest suggested end time stays before midnight (22:00-24:00 is 120 min; 21:59-24:00 suggests 23:59)", () => {
+    expect(isAvailable(makeRoom({ bookings: [] }), 1320, 1440, NOW)).toBe(true)
+    const r = checkAvailability(makeRoom({ bookings: [] }), 1319, 1440, NOW)
+    expect(r.status === "error" && r.reason).toBe(
+      "Booking is too long: 121 minutes requested, the maximum is 120 minutes. Choose an end time at or before 23:59."
+    )
+  })
   it("TC-57 a rejected 121-minute check leaves the room and its bookings unchanged", () => {
     const room = makeRoom()
     const before = structuredClone(room)

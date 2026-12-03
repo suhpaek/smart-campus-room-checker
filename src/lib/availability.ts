@@ -34,7 +34,10 @@ export function blockedReasonOf(room: Room): string {
 }
 
 // Issue #1: actionable feedback for a request longer than MAX_DURATION_MIN.
-export function tooLongReason(startMin: number, durationMin: number): string {
+// Module-private (review #3). Precondition: only called by checkAvailability
+// after the bounds check (end <= 24:00) and when durationMin > MAX_DURATION_MIN,
+// so startMin + MAX_DURATION_MIN is always before midnight.
+function tooLongReason(startMin: number, durationMin: number): string {
   // HH:MM so the user can type the suggested end time as-is (AI review T1).
   const latestEnd = minutesToHHMM(startMin + MAX_DURATION_MIN)
   return `Booking is too long: ${durationMin} minutes requested, the maximum is ${MAX_DURATION_MIN} minutes. Choose an end time at or before ${latestEnd}.`
