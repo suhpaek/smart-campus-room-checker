@@ -33,6 +33,12 @@ export function blockedReasonOf(room: Room): string {
   return room.blockedReason ?? "This room is currently blocked."
 }
 
+// Issue #1: actionable feedback for a request longer than MAX_DURATION_MIN.
+export function tooLongReason(startMin: number, durationMin: number): string {
+  const latestEnd = minutesToTime(startMin + MAX_DURATION_MIN)
+  return `Booking is too long: ${durationMin} minutes requested, the maximum is ${MAX_DURATION_MIN} minutes. Choose an end time at or before ${latestEnd}.`
+}
+
 // Two half-open intervals [aStart, aEnd) and [bStart, bEnd) overlap only if
 // each starts before the other ends; sharing an endpoint is not a conflict.
 export function overlaps(aStart: number, aEnd: number, bStart: number, bEnd: number): boolean {
@@ -54,9 +60,10 @@ export function checkAvailability(
   if (startMin <= currentMin)
     return { status: "error", reason: `Start time must be after the current time (${minutesToTime(currentMin)}).`, reasonCode: "past-start" }
 
-  // AC2: max 120 minutes
-  if (endMin - startMin > MAX_DURATION_MIN)
-    return { status: "error", reason: `Bookings cannot exceed ${MAX_DURATION_MIN} minutes.`, reasonCode: "too-long" }
+  // AC2: max 120 minutes. AC6: say how long the request is and how to fix it.
+  const durationMin = endMin - startMin
+  if (durationMin > MAX_DURATION_MIN)
+    return { status: "error", reason: tooLongReason(startMin, durationMin), reasonCode: "too-long" }
 
   // AC4: overlap check (touching endpoints are allowed)
   for (const b of room.bookings) {

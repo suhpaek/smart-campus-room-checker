@@ -44,7 +44,11 @@ describe("AC2 – maximum duration 120 minutes", () => {
   })
   it("TC-06 rejects 121 minutes", () => {
     const r = checkAvailability(makeRoom(), 840, 961, NOW)
-    expect(r).toEqual({ status: "error", reason: "Bookings cannot exceed 120 minutes.", reasonCode: "too-long" })
+    expect(r).toEqual({
+      status: "error",
+      reason: "Booking is too long: 121 minutes requested, the maximum is 120 minutes. Choose an end time at or before 4:00 PM.",
+      reasonCode: "too-long",
+    })
   })
 })
 
