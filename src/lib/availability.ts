@@ -1,6 +1,6 @@
 // Pure booking/availability rules (AC1–AC5). No React, no real clock.
 
-import { minutesToTime } from "./time"
+import { minutesToHHMM, minutesToTime } from "./time"
 
 export const EQUIPMENT = ["Projector", "Whiteboard", "Video conferencing", "Computers", "Lab benches"] as const
 export type Equipment = (typeof EQUIPMENT)[number]
@@ -35,7 +35,8 @@ export function blockedReasonOf(room: Room): string {
 
 // Issue #1: actionable feedback for a request longer than MAX_DURATION_MIN.
 export function tooLongReason(startMin: number, durationMin: number): string {
-  const latestEnd = minutesToTime(startMin + MAX_DURATION_MIN)
+  // HH:MM so the user can type the suggested end time as-is (AI review T1).
+  const latestEnd = minutesToHHMM(startMin + MAX_DURATION_MIN)
   return `Booking is too long: ${durationMin} minutes requested, the maximum is ${MAX_DURATION_MIN} minutes. Choose an end time at or before ${latestEnd}.`
 }
 

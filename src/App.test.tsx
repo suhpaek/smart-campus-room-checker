@@ -95,7 +95,7 @@ describe("UI / integration (React Testing Library + jsdom)", () => {
     const status = screen.getByRole("status")
     expect(status).toHaveTextContent("Unavailable")
     expect(status).toHaveTextContent(
-      "Booking is too long: 121 minutes requested, the maximum is 120 minutes. Choose an end time at or before 7:00 PM."
+      "Booking is too long: 121 minutes requested, the maximum is 120 minutes. Choose an end time at or before 19:00."
     )
     expect(ROOMS).toEqual(before)
   })

@@ -8,6 +8,11 @@ export function minutesToTime(m: number): string {
   return `${displayH}:${String(min).padStart(2, "0")} ${period}`
 }
 
+// 24-hour "HH:MM", the same format the time inputs accept.
+export function minutesToHHMM(m: number): string {
+  return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`
+}
+
 export function timeToMinutes(t: string): number | null {
   const match = t.match(/^(\d{1,2}):(\d{2})$/)
   if (!match) return null

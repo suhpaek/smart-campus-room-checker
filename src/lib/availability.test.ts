@@ -46,7 +46,7 @@ describe("AC2 – maximum duration 120 minutes", () => {
     const r = checkAvailability(makeRoom(), 840, 961, NOW)
     expect(r).toEqual({
       status: "error",
-      reason: "Booking is too long: 121 minutes requested, the maximum is 120 minutes. Choose an end time at or before 4:00 PM.",
+      reason: "Booking is too long: 121 minutes requested, the maximum is 120 minutes. Choose an end time at or before 16:00.",
       reasonCode: "too-long",
     })
   })
@@ -140,7 +140,7 @@ describe("Issue #2 – 121-minute regression (Practice #13)", () => {
     const r = checkAvailability(makeRoom({ bookings: [] }), 1020, 1141, NOW)
     expect(r).toEqual({
       status: "error",
-      reason: "Booking is too long: 121 minutes requested, the maximum is 120 minutes. Choose an end time at or before 7:00 PM.",
+      reason: "Booking is too long: 121 minutes requested, the maximum is 120 minutes. Choose an end time at or before 19:00.",
       reasonCode: "too-long",
     })
   })
@@ -166,6 +166,12 @@ describe("Issue #2 – 121-minute regression (Practice #13)", () => {
 })
 
 describe("Input parsing used by the UI (AC6 feedback)", () => {
+  it("TC-59 the suggested end time round-trips through the time parser", () => {
+    const r = checkAvailability(makeRoom({ bookings: [] }), 1020, 1141, NOW)
+    const suggested = r.status === "error" ? r.reason.match(/at or before (\d{2}:\d{2})\.$/)?.[1] : undefined
+    expect(suggested).toBe("19:00")
+    expect(timeToMinutes(suggested!)).toBe(1140)
+  })
   it("TC-19 parses valid HH:MM and rejects invalid input", () => {
     expect(timeToMinutes("09:30")).toBe(570)
     expect(timeToMinutes("24:00")).toBeNull()
