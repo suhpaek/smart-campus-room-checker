@@ -1,6 +1,7 @@
 # Practice #13: Team workflow and collaboration (Smart Campus)
 
 - **Author:** Zhenissova Aruzhan, 24B031782
+- **Class time:** Thursday, 14:00–17:00
 - **AI tool:** Claude Code (desktop app), model Claude Opus 5.5 (`claude-opus-5-5`)
 - **Repository:** https://github.com/suhpaek/smart-campus-room-checker (public)
 - **Live demo (Bolt publish):** https://smart-campus-room-av-en75.bolt.host
