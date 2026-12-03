@@ -1,0 +1,11 @@
+*   6a490e2 Merge PR #3: improve duration > 120 min feedback + 121-minute regression tests
+|\  
+| * 2a4a1d7 docs: record human review, responses and follow-up #4 in report
+| * c06ff70 refactor: make tooLongReason module-private and document its precondition (review)
+| * 5367099 docs: Practice #13 report (evidence matrix, test table, merge gate, reflection)
+| * 80183e5 docs: Practice #13 issues, PR text, AI review log, agent plan, evidence
+| * c2f5a64 fix: show the suggested end time in 24-hour HH:MM (AI review T1, #1)
+| * 89544c2 test: add 121-minute regression tests for duration feedback (#2)
+| * d568cf8 fix: explain the 120-minute limit when a booking is too long (#1)
+|/  
+* c5407f2 chore: baseline Smart Campus Room Availability Checker
