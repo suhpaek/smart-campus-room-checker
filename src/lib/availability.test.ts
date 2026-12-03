@@ -44,7 +44,11 @@ describe("AC2 – maximum duration 120 minutes", () => {
   })
   it("TC-06 rejects 121 minutes", () => {
     const r = checkAvailability(makeRoom(), 840, 961, NOW)
-    expect(r).toEqual({ status: "error", reason: "Bookings cannot exceed 120 minutes.", reasonCode: "too-long" })
+    expect(r).toEqual({
+      status: "error",
+      reason: "Booking is too long: 121 minutes requested, the maximum is 120 minutes. Choose an end time at or before 16:00.",
+      reasonCode: "too-long",
+    })
   })
 })
 
@@ -125,7 +129,56 @@ describe("Regression – added after reviewing the AI diagnoses", () => {
   })
 })
 
+describe("Issue #2 – 121-minute regression (Practice #13)", () => {
+  it("TC-51 0 minutes (start = end) is rejected as an invalid interval, not as too long", () => {
+    expect(checkAvailability(makeRoom(), 900, 900, NOW)).toMatchObject({ status: "error", reasonCode: "outside-hours" })
+  })
+  it("TC-52 exactly 120 minutes is still available", () => {
+    expect(checkAvailability(makeRoom({ bookings: [] }), 1020, 1140, NOW)).toEqual({ status: "available", reasonCode: "available" })
+  })
+  it("TC-53 121 minutes is rejected with the duration, the limit and the latest valid end", () => {
+    const r = checkAvailability(makeRoom({ bookings: [] }), 1020, 1141, NOW)
+    expect(r).toEqual({
+      status: "error",
+      reason: "Booking is too long: 121 minutes requested, the maximum is 120 minutes. Choose an end time at or before 19:00.",
+      reasonCode: "too-long",
+    })
+  })
+  it("TC-54 a 121-minute request that also overlaps reports the duration first (rule order unchanged)", () => {
+    // 09:30–11:31 overlaps Lecture A (10:00–11:00) but is too long first.
+    expect(checkAvailability(makeRoom(), 570, 691, NOW)).toMatchObject({ reasonCode: "too-long" })
+  })
+  it("TC-55 a blocked room still reports the blocked reason for a 121-minute request", () => {
+    const room = makeRoom({ blocked: true, blockedReason: "Maintenance", bookings: [] })
+    expect(checkAvailability(room, 1020, 1141, NOW)).toEqual({ status: "error", reason: "Maintenance", reasonCode: "blocked" })
+  })
+  it("TC-56 adjacent and overlapping 120-minute slots keep their decisions", () => {
+    expect(isAvailable(makeRoom(), 840, 960, NOW)).toBe(true) // starts when Lecture B ends
+    expect(isAvailable(makeRoom(), 660, 780, NOW)).toBe(true) // touches both lectures
+    expect(isAvailable(makeRoom(), 659, 779, NOW)).toBe(false) // overlaps Lecture A by 1 minute
+  })
+  it("TC-60 the latest suggested end time stays before midnight (22:00-24:00 is 120 min; 21:59-24:00 suggests 23:59)", () => {
+    expect(isAvailable(makeRoom({ bookings: [] }), 1320, 1440, NOW)).toBe(true)
+    const r = checkAvailability(makeRoom({ bookings: [] }), 1319, 1440, NOW)
+    expect(r.status === "error" && r.reason).toBe(
+      "Booking is too long: 121 minutes requested, the maximum is 120 minutes. Choose an end time at or before 23:59."
+    )
+  })
+  it("TC-57 a rejected 121-minute check leaves the room and its bookings unchanged", () => {
+    const room = makeRoom()
+    const before = structuredClone(room)
+    checkAvailability(room, 840, 961, NOW)
+    expect(room).toEqual(before)
+  })
+})
+
 describe("Input parsing used by the UI (AC6 feedback)", () => {
+  it("TC-59 the suggested end time round-trips through the time parser", () => {
+    const r = checkAvailability(makeRoom({ bookings: [] }), 1020, 1141, NOW)
+    const suggested = r.status === "error" ? r.reason.match(/at or before (\d{2}:\d{2})\.$/)?.[1] : undefined
+    expect(suggested).toBe("19:00")
+    expect(timeToMinutes(suggested!)).toBe(1140)
+  })
   it("TC-19 parses valid HH:MM and rejects invalid input", () => {
     expect(timeToMinutes("09:30")).toBe(570)
     expect(timeToMinutes("24:00")).toBeNull()

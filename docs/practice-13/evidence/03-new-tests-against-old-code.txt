@@ -1,0 +1,5 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/App.test.tsx > UI / integration (React Testing Library + jsdom) > TC-58 Issue #2: a 121-minute request shows the improved message; catalog bookings are unchanged
+ FAIL  src/lib/availability.test.ts > AC2 – maximum duration 120 minutes > TC-06 rejects 121 minutes
+ FAIL  src/lib/availability.test.ts > Issue #2 – 121-minute regression (Practice #13) > TC-53 121 minutes is rejected with the duration, the limit and the latest valid end
+      Tests  3 failed | 55 passed (58)

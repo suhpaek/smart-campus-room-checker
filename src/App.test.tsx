@@ -87,6 +87,19 @@ describe("UI / integration (React Testing Library + jsdom)", () => {
     expect(screen.getByText("Select a room")).toBeInTheDocument()
   })
 
+  it("TC-58 Issue #2: a 121-minute request shows the improved message; catalog bookings are unchanged", async () => {
+    const before = structuredClone(ROOMS)
+    const { user } = setup()
+    await user.click(screen.getByRole("button", { name: /Engineering 101/ }))
+    await check(user, "17:00", "19:01")
+    const status = screen.getByRole("status")
+    expect(status).toHaveTextContent("Unavailable")
+    expect(status).toHaveTextContent(
+      "Booking is too long: 121 minutes requested, the maximum is 120 minutes. Choose an end time at or before 19:00."
+    )
+    expect(ROOMS).toEqual(before)
+  })
+
   it("TC-38 AC1/AC6: invalid time input shows a clear field error and no result", async () => {
     const { user } = setup()
     await user.click(screen.getByRole("button", { name: /Engineering 101/ }))

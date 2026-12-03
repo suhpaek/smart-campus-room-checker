@@ -1,6 +1,6 @@
 // Pure booking/availability rules (AC1–AC5). No React, no real clock.
 
-import { minutesToTime } from "./time"
+import { minutesToHHMM, minutesToTime } from "./time"
 
 export const EQUIPMENT = ["Projector", "Whiteboard", "Video conferencing", "Computers", "Lab benches"] as const
 export type Equipment = (typeof EQUIPMENT)[number]
@@ -33,6 +33,16 @@ export function blockedReasonOf(room: Room): string {
   return room.blockedReason ?? "This room is currently blocked."
 }
 
+// Issue #1: actionable feedback for a request longer than MAX_DURATION_MIN.
+// Module-private (review #3). Precondition: only called by checkAvailability
+// after the bounds check (end <= 24:00) and when durationMin > MAX_DURATION_MIN,
+// so startMin + MAX_DURATION_MIN is always before midnight.
+function tooLongReason(startMin: number, durationMin: number): string {
+  // HH:MM so the user can type the suggested end time as-is (AI review T1).
+  const latestEnd = minutesToHHMM(startMin + MAX_DURATION_MIN)
+  return `Booking is too long: ${durationMin} minutes requested, the maximum is ${MAX_DURATION_MIN} minutes. Choose an end time at or before ${latestEnd}.`
+}
+
 // Two half-open intervals [aStart, aEnd) and [bStart, bEnd) overlap only if
 // each starts before the other ends; sharing an endpoint is not a conflict.
 export function overlaps(aStart: number, aEnd: number, bStart: number, bEnd: number): boolean {
@@ -54,9 +64,10 @@ export function checkAvailability(
   if (startMin <= currentMin)
     return { status: "error", reason: `Start time must be after the current time (${minutesToTime(currentMin)}).`, reasonCode: "past-start" }
 
-  // AC2: max 120 minutes
-  if (endMin - startMin > MAX_DURATION_MIN)
-    return { status: "error", reason: `Bookings cannot exceed ${MAX_DURATION_MIN} minutes.`, reasonCode: "too-long" }
+  // AC2: max 120 minutes. AC6: say how long the request is and how to fix it.
+  const durationMin = endMin - startMin
+  if (durationMin > MAX_DURATION_MIN)
+    return { status: "error", reason: tooLongReason(startMin, durationMin), reasonCode: "too-long" }
 
   // AC4: overlap check (touching endpoints are allowed)
   for (const b of room.bookings) {

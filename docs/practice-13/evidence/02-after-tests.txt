@@ -1,0 +1,69 @@
+(node:67609) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+
+ RUN  v3.2.7 <repo>
+
+ ✓ src/lib/availability.test.ts > AC1 – reject start >= end and requests in the past > TC-01 rejects start equal to end 2ms
+ ✓ src/lib/availability.test.ts > AC1 – reject start >= end and requests in the past > TC-02 rejects start after end 0ms
+ ✓ src/lib/availability.test.ts > AC1 – reject start >= end and requests in the past > TC-03 rejects a start in the past 0ms
+ ✓ src/lib/availability.test.ts > AC1 – reject start >= end and requests in the past > TC-04 rejects a start exactly at the current time 0ms
+ ✓ src/lib/availability.test.ts > AC2 – maximum duration 120 minutes > TC-05 accepts exactly 120 minutes 0ms
+ ✓ src/lib/availability.test.ts > AC2 – maximum duration 120 minutes > TC-06 rejects 121 minutes 2ms
+ ✓ src/lib/availability.test.ts > AC3 – blocked room > TC-07 rejects any slot in a blocked room 2ms
+ ✓ src/lib/availability.test.ts > AC4 – overlaps rejected, touching endpoints allowed > TC-08 rejects a partial overlap 0ms
+ ✓ src/lib/availability.test.ts > AC4 – overlaps rejected, touching endpoints allowed > TC-09 rejects a slot fully inside a booking 0ms
+ ✓ src/lib/availability.test.ts > AC4 – overlaps rejected, touching endpoints allowed > TC-10 rejects a slot that covers a booking 0ms
+ ✓ src/lib/availability.test.ts > AC4 – overlaps rejected, touching endpoints allowed > TC-11 allows a slot that ends exactly when a booking starts (09:00–10:00) 0ms
+ ✓ src/lib/availability.test.ts > AC4 – overlaps rejected, touching endpoints allowed > TC-12 allows a slot that starts exactly when a booking ends (11:00–12:00) 1ms
+ ✓ src/lib/availability.test.ts > AC4 – overlaps rejected, touching endpoints allowed > TC-13 allows a slot that touches two bookings (11:00–13:00) 1ms
+ ✓ src/lib/availability.test.ts > AC4 – overlaps rejected, touching endpoints allowed > TC-14 overlaps() treats shared endpoints as no conflict 0ms
+ ✓ src/lib/availability.test.ts > AC5 – Available / Unavailable without changing booking data > TC-15 returns a Boolean decision 0ms
+ ✓ src/lib/availability.test.ts > AC5 – Available / Unavailable without changing booking data > TC-16 does not mutate bookings on an available check 0ms
+ ✓ src/lib/availability.test.ts > AC5 – Available / Unavailable without changing booking data > TC-17 does not mutate bookings on an unavailable check 0ms
+ ✓ src/lib/availability.test.ts > AC5 – Available / Unavailable without changing booking data > TC-18 repeated checks give the same answer 1ms
+ ✓ src/lib/availability.test.ts > Regression – added after reviewing the AI diagnoses > TC-20 boundary: 1-minute touch vs 1-minute overlap 0ms
+ ✓ src/lib/availability.test.ts > Regression – added after reviewing the AI diagnoses > TC-21 AC2 isolated: exactly 120 min in an empty room is available 0ms
+ ✓ src/lib/availability.test.ts > Regression – added after reviewing the AI diagnoses > TC-39 blocked room with an invalid interval returns the blocked reason, not the bounds error 0ms
+ ✓ src/lib/availability.test.ts > Issue #2 – 121-minute regression (Practice #13) > TC-51 0 minutes (start = end) is rejected as an invalid interval, not as too long 1ms
+ ✓ src/lib/availability.test.ts > Issue #2 – 121-minute regression (Practice #13) > TC-52 exactly 120 minutes is still available 0ms
+ ✓ src/lib/availability.test.ts > Issue #2 – 121-minute regression (Practice #13) > TC-53 121 minutes is rejected with the duration, the limit and the latest valid end 1ms
+ ✓ src/lib/availability.test.ts > Issue #2 – 121-minute regression (Practice #13) > TC-54 a 121-minute request that also overlaps reports the duration first (rule order unchanged) 0ms
+ ✓ src/lib/availability.test.ts > Issue #2 – 121-minute regression (Practice #13) > TC-55 a blocked room still reports the blocked reason for a 121-minute request 0ms
+ ✓ src/lib/availability.test.ts > Issue #2 – 121-minute regression (Practice #13) > TC-56 adjacent and overlapping 120-minute slots keep their decisions 0ms
+ ✓ src/lib/availability.test.ts > Issue #2 – 121-minute regression (Practice #13) > TC-57 a rejected 121-minute check leaves the room and its bookings unchanged 0ms
+ ✓ src/lib/availability.test.ts > Input parsing used by the UI (AC6 feedback) > TC-19 parses valid HH:MM and rejects invalid input 0ms
+ ✓ src/lib/filters.test.ts > F1 – capacity >= requested attendees > TC-22 exact capacity is enough (10 attendees, capacity 10) 3ms
+ ✓ src/lib/filters.test.ts > F1 – capacity >= requested attendees > TC-23 insufficient capacity is rejected (11 attendees, capacity 10) 0ms
+ ✓ src/lib/filters.test.ts > F1 – capacity >= requested attendees > TC-24 attendees input: empty means no requirement, invalid input is reported 2ms
+ ✓ src/lib/filters.test.ts > F1 – capacity >= requested attendees > TC-40 attendees input above 500 is rejected with a clear error 0ms
+ ✓ src/lib/filters.test.ts > F2 – room must contain ALL selected equipment > TC-25 all selected items present passes; one missing item fails 1ms
+ ✓ src/lib/filters.test.ts > F2 – room must contain ALL selected equipment > TC-26 no equipment selected matches every room 3ms
+ ✓ src/lib/filters.test.ts > F2 – room must contain ALL selected equipment > TC-27 capacity and equipment filters combine on the catalog 1ms
+ ✓ src/lib/filters.test.ts > F2 – room must contain ALL selected equipment > TC-28 filtering does not modify the catalog 2ms
+ ✓ src/lib/filters.test.ts > F3 – a blocked room is never available > TC-29 blocked room that matches every filter is still unavailable, with its reason 3ms
+ ✓ src/lib/filters.test.ts > F4 – no matching rooms > TC-30 impossible requirements return an empty list 0ms
+ ✓ src/lib/filters.test.ts > F5 – the check uses the chosen room's own bookings > TC-31 same interval: free in room A, taken in room B 0ms
+ ✓ src/lib/filters.test.ts > Catalog data integrity > TC-32 at least four rooms, unique ids, equipment lists, no overlapping bookings inside a room 1ms
+ ✓ src/lib/explainAvailability.test.ts > explainAvailability – mock LLM adapter > TC-41 available case: explains a free room from the structured input 142ms
+ ✓ src/lib/explainAvailability.test.ts > explainAvailability – mock LLM adapter > TC-42 overlap case: names the conflicting booking and suggests an alternative window 54ms
+ ✓ src/lib/explainAvailability.test.ts > explainAvailability – mock LLM adapter > TC-43 blocked room case: explains the room is blocked regardless of time 124ms
+ ✓ src/lib/explainAvailability.test.ts > explainAvailability – mock LLM adapter > TC-44 outside-hours and past-start cases produce their own templates 118ms
+ ✓ src/lib/explainAvailability.test.ts > explainAvailability – mock LLM adapter > TC-45 rejects a missing room name 1ms
+ ✓ src/lib/explainAvailability.test.ts > explainAvailability – mock LLM adapter > TC-46 rejects a malformed time range (start after end, out-of-day, zero length) 0ms
+ ✓ src/lib/explainAvailability.test.ts > explainAvailability – mock LLM adapter > TC-47 rejects when the simulated input is too long 0ms
+ ✓ src/lib/explainAvailability.test.ts > explainAvailability – mock LLM adapter > TC-48 explanations never invent facts absent from the input (deterministic templates) 100ms
+ ✓ src/lib/explainAvailability.test.ts > explainAvailability – mock LLM adapter > TC-49 adapter failure surfaces the safe fallback without changing availability state 3ms
+ ✓ src/lib/explainAvailability.test.ts > explainAvailability – mock LLM adapter > TC-50 same input always yields the same explanation (template determinism) 183ms
+ ✓ src/App.test.tsx > UI / integration (React Testing Library + jsdom) > TC-33 F4: impossible capacity shows the empty state; Clear filters brings rooms back 395ms
+ ✓ src/App.test.tsx > UI / integration (React Testing Library + jsdom) > TC-34 F1+F2: attendees and equipment narrow the list (exact capacity 40 kept) 173ms
+ ✓ src/App.test.tsx > UI / integration (React Testing Library + jsdom) > TC-35 F5: switching rooms refreshes the result using the new room's bookings 302ms
+ ✓ src/App.test.tsx > UI / integration (React Testing Library + jsdom) > TC-36 F3: a blocked room is reported Unavailable with its reason 138ms
+ ✓ src/App.test.tsx > UI / integration (React Testing Library + jsdom) > TC-37 a filter that hides the selected room clears the selection and result 159ms
+ ✓ src/App.test.tsx > UI / integration (React Testing Library + jsdom) > TC-58 Issue #2: a 121-minute request shows the improved message; catalog bookings are unchanged 134ms
+ ✓ src/App.test.tsx > UI / integration (React Testing Library + jsdom) > TC-38 AC1/AC6: invalid time input shows a clear field error and no result 123ms
+
+ Test Files  4 passed (4)
+      Tests  58 passed (58)
+   Start at  15:34:20
+   Duration  5.16s (transform 766ms, setup 0ms, collect 1.28s, tests 2.19s, environment 1.80s, prepare 2.16s)
+
