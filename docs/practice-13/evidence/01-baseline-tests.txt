@@ -1,7 +1,7 @@
 (node:65074) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
 (Use `node --trace-deprecation ...` to show where the warning was created)
 
- RUN  v3.2.7 /Users/aruzhen/Documents/smart-campus-room-checker
+ RUN  v3.2.7 <repo>
 
  ✓ src/lib/availability.test.ts > AC1 – reject start >= end and requests in the past > TC-01 rejects start equal to end 2ms
  ✓ src/lib/availability.test.ts > AC1 – reject start >= end and requests in the past > TC-02 rejects start after end 0ms
